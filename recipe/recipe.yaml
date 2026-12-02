@@ -1,7 +1,7 @@
 context:
   name: napari
   version: "0.10.0"
-  build_number: 0
+  build_number: 1
 
 recipe:
   name: ${{ name|lower }}
@@ -80,8 +80,11 @@ outputs:
         - vispy >=0.17.0,<0.18.0a0
         - wrapt >=1.14.1
       run_constraints:
-        - pyside6 >=6.8.3,!=6.11.0,!=6.11.1  # see: napari/napari#9054
-        - pyqt6 >=6.7,!=6.11.0,!=6.11.1  # see: napari/napari#9054
+        - pyside6 >=6.8.3
+        - pyqt6 >=6.7
+        # exclude Qt itself: pyqt6 6.11.0 also has builds for Qt 6.11.2
+        # 6.11.0, 6.11.1: napari/napari#9054; 6.11.3, 6.12.0: QTBUG-151308
+        - qt6-main !=6.11.0,!=6.11.1,!=6.11.3,!=6.12.0
     tests:
       - python:
           pip_check: true
