@@ -1,6 +1,6 @@
 context:
   name: napari
-  version: "0.10.0"
+  version: "0.10.1"
   build_number: 0
 
 recipe:
@@ -9,7 +9,7 @@ recipe:
 
 source:
   - url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
-    sha256: 2fb099d8f6434ce3b925feec9411f18973041969a453452e036ad988218709ac
+    sha256: 617373b4f2c5356cf2bc3e8ab0111be5b6f8b9004e069fa9deff81bd58fa6c08
   - url: https://raw.githubusercontent.com/napari/napari/v${{ version }}/resources/conda_menu_config.json
     target_directory: resources
     sha256: 61a9907bb60eb07d5b00f27df709f8b790deb7f2247e46e9928ecd8b473d831f
